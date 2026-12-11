@@ -8,8 +8,8 @@
 export const contact = {
   email: '',
   github: 'https://github.com/FeizenF',
-  linkedin: '',
-  instagram: '',
+  linkedin: 'https://linkedin.com/in/FeizenF',
+  instagram: 'https://instagram.com/FeizenF',
 }
 
 export const contactChannels = [

@@ -6,6 +6,7 @@ import CommandPalette from './components/CommandPalette'
 import Navigation from './components/Navigation'
 import About from './sections/About'
 import Contact from './sections/Contact'
+import Contributions from './sections/Contributions'
 import Expertise from './sections/Expertise'
 import Hero from './sections/Hero'
 import SelectedProjects from './sections/SelectedProjects'
@@ -90,6 +91,7 @@ export default function App() {
         <Hero entered={booted} />
         <About />
         <SelectedProjects />
+        <Contributions />
         <Expertise />
         <Contact />
       </main>

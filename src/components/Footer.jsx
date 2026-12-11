@@ -39,8 +39,6 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <span className="label">© {year} FERNANDA BRIAN KHOLISH</span>
-        <span className="label">REACT / VITE</span>
-        <span className="label">SECURITY / DEVELOPMENT</span>
       </div>
     </footer>
   )

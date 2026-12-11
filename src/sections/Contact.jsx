@@ -125,7 +125,7 @@ export default function Contact() {
       <div className="section-inner page-pad">
         <header className="section-head">
           <div className="section-marker">
-            <span className="label section-index">04</span>
+            <span className="label section-index">05</span>
             <span className="label">CONTACT / OPEN CHANNEL</span>
             <span className="section-rule" aria-hidden="true" />
             <span className="label section-file">2026</span>

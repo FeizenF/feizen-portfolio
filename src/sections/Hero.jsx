@@ -37,7 +37,7 @@ export default function Hero({ entered = true }) {
           <p className="crt-indent">application development</p>
           <p className="crt-dim">-- open to collaboration --</p>
           <p>&gt; stack:</p>
-          <p className="crt-indent">react / vite</p>
+          <p className="crt-indent">rust / laravel</p>
           <p className="crt-indent">kotlin / flutter</p>
           <p className="crt-indent">linux / python</p>
         </div>
@@ -55,7 +55,6 @@ export default function Hero({ entered = true }) {
       <div className="crt-wrap page-pad">
         <div className="crt-topline">
           <span className="label">FEIZEN / PORTFOLIO</span>
-          <span className="label crt-topline-mid">SECURITY / SYSTEMS / BACKEND</span>
           <span className="label">MMXXVI</span>
         </div>
 

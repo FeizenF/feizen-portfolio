@@ -2,11 +2,11 @@
 
 A single-page portfolio for **Fernanda Brian Kholish (Feizen)**, a cybersecurity
 student and application developer. The hero is a beige CRT monitor displaying a
-live terminal readout, followed by four full-screen sections in a standard
+live terminal readout, followed by five full-screen sections in a standard
 portfolio order.
 
-Hero, About, Projects, Expertise, Contact. Each section fills one screen, and
-navigation lands flush on the section it points to.
+Hero, About, Projects, Contributions, Expertise, Contact. Each section fills one
+screen, and navigation lands flush on the section it points to.
 
 ## Design notes
 
@@ -23,8 +23,9 @@ navigation lands flush on the section it points to.
 - **Binary rain** — only a handful of `0` and `1` trails fall behind the content,
   spaced out so the copy stays readable. It pauses when the tab is hidden and
   becomes a static scatter under reduced motion.
-- **Portrait** — the About frame holds the real photo when supplied. Until then
-  it shows a typographic identity plate. Nothing is generated or borrowed.
+- **Portrait** — the About frame holds the real photo from
+  `src/images/pfp.jpg`. A typographic identity plate remains as the fallback if
+  the file is cleared.
 - **Palette** — `#080b0f` background, `#11161c` and `#171d24` surfaces,
   `#e8e5dc` text, `#92979d` secondary text, and one restrained steel-blue accent.
 - **Type** — Rajdhani for the `FEIZEN` wordmark and section titles, Share Tech
@@ -46,8 +47,12 @@ navigation lands flush on the section it points to.
   template; `prefers-reduced-motion` removes Lenis, the marquee, rain motion,
   glitch bursts, blur transitions, and reveal transforms while preserving the
   layout.
-- **No internet dependencies at runtime** — fonts, icons, and images are
-  bundled.
+- **Contributions** — the section reads the public GitHub contributions JSON at
+  runtime and draws the last 12 months as a grid in the site palette, with the
+  yearly total and a link to the profile. If the API is unreachable, the graph
+  is replaced by that link.
+- **No bundled runtime dependencies** — fonts, icons, and images are local. The
+  only network request is the public contributions JSON described above.
 
 ## Stack
 
@@ -71,20 +76,21 @@ npm run check      # Playwright smoke test (needs a preview server)
 ```
 
 For `npm run check`, start `npm run preview` first, then run the check in a
-second terminal. It verifies overflow, console errors, the five sections, exact
+second terminal. It verifies overflow, console errors, the six sections, exact
 anchor landing, navigation state, the command palette, the project rail, the
-mobile menu, form validation, copy rules (no em dash), typography, and reduced
-motion.
+contributions grid, the mobile menu, form validation, copy rules (no em dash),
+typography, and reduced motion.
 
 ## Sections
 
 | # | Section | Nav | Content |
 |---|---------|-----|---------|
 | — | Hero | FEIZEN | CRT monitor, terminal readout, glitching wordmark, scroll cue |
-| 01 | About | About | Identity plate, name, role, focus, interests |
-| 02 | Projects | Projects | Horizontal rail of four real projects, stack, links when available |
-| 03 | Expertise | Expertise | Grouped technology logos and names |
-| 04 | Contact | Contact | `LET'S CONNECT.`, form, GitHub channel, footer |
+| 01 | About | About | Portrait, name, role, focus, Rust learning note, interests |
+| 02 | Projects | Projects | Horizontal rail of seven projects, three with real repository links |
+| 03 | Contributions | Contributions | Live GitHub contribution grid, yearly total, profile link |
+| 04 | Expertise | Expertise | Grouped technology logos and names |
+| 05 | Contact | Contact | `LET'S CONNECT.`, form, GitHub, LinkedIn, Instagram, footer |
 
 ## Customize content
 
@@ -101,11 +107,11 @@ All editable content lives in `src/data`; components do not need to change.
 
 ### Portrait
 
-No portrait is invented or generated. To use a real photo, add it to
-`src/assets` and import it in `src/data/profile.js`:
+The real photo lives at `src/images/pfp.jpg` and is imported in
+`src/data/profile.js`:
 
 ```js
-import portrait from '../assets/portrait.jpg'
+import portrait from '../images/pfp.jpg'
 
 export const profile = {
   // ...
@@ -114,13 +120,13 @@ export const profile = {
 }
 ```
 
-The same file feeds the About identity plate.
+The same file feeds the About frame on every breakpoint.
 
 ### Project links
 
-`github` and `live` are `null` for every entry, because no public URLs were
-available. The UI hides each action when its URL is missing. Add a real URL to
-show the link:
+SIRAD, Feinance, and Feizen Haven point at their public repositories. The four
+placeholder entries keep `github` and `live` as `null`, and the UI hides each
+action when its URL is missing. Add a real URL to show the link:
 
 ```js
 {
@@ -133,14 +139,15 @@ show the link:
 
 ### Contact
 
-`src/data/contact.js` currently contains only the verified GitHub profile:
+`src/data/contact.js` contains the verified GitHub, LinkedIn, and Instagram
+profiles:
 
 ```js
 export const contact = {
   email: '',                              // e.g. 'hello@example.com'
   github: 'https://github.com/FeizenF',
-  linkedin: '',                           // full profile URL
-  instagram: '',                          // full profile URL
+  linkedin: 'https://linkedin.com/in/FeizenF',
+  instagram: 'https://instagram.com/FeizenF',
 }
 ```
 
@@ -183,8 +190,8 @@ muted monochrome by default and take the official brand colour on hover.
   reduced motion (where it becomes a normal horizontal scroll).
 - Layouts collapse at 980px (projects/expertise heads, contact columns), 940px
   (desktop nav to menu), 760px (About stacks, compact tech list, tighter form),
-  and 640px (portrait plate hidden). Short desktop windows (`max-height: 830px`)
-  get a compact variant so sections still fit one screen.
+  and 640px (smaller portrait, single-column About meta). Short desktop windows
+  (`max-height: 830px`) get a compact variant so sections still fit one screen.
 - Verified with no horizontal overflow at 1440, 1366, 820, and 390px.
 
 ## Deployment
@@ -203,7 +210,7 @@ Before going live on a real domain:
 1. Set the canonical URL, `og:url`, and absolute `og:image`/`twitter:image`
    values in `index.html` (they are relative now because no domain is known).
 2. Add a `sitemap.xml` and reference it from `robots.txt` if you want one.
-3. Fill in the contact fields and portrait described above.
+3. Add an email address to `src/data/contact.js` when it is ready to be public.
 
 ## Automation
 
@@ -234,7 +241,8 @@ src/
   hooks/                    useActiveSection, useReducedMotion, useReveal,
                             useSectionMotion, useSmoothScroll
   lib/scroll.js             Lenis registry, flow offsets, anchor helpers
-  sections/                 Hero, About, SelectedProjects, Expertise, Contact
+  sections/                 Hero, About, SelectedProjects, Contributions,
+                            Expertise, Contact
   styles/                   global, typography, animations, sections, crt, motion
 scripts/                    icon, OG, and Playwright check scripts
 ```
@@ -243,7 +251,7 @@ scripts/                    icon, OG, and Playwright check scripts
 
 - Semantic landmarks, skip link, visible focus rings.
 - A command palette (`Ctrl+K` or `Cmd+K`, also reachable from the navbar button)
-  filters the five sections by label or id and jumps to the chosen one. It keeps
+  filters the six sections by label or id and jumps to the chosen one. It keeps
   focus on the search field, exposes the highlighted row through
   `aria-activedescendant`, closes on `Escape`, and restores focus on close.
 - Desktop and mobile navigation expose the active section with

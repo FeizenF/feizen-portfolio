@@ -17,7 +17,7 @@ const viewports = [
   { name: 'mobile', width: 390, height: 844 },
 ]
 
-const SECTIONS = ['hero', 'about', 'projects', 'expertise', 'contact']
+const SECTIONS = ['hero', 'about', 'projects', 'contributions', 'expertise', 'contact']
 const REMOVED = ['corridor', 'archive', 'infrastructure', 'research']
 
 const failures = []
@@ -77,6 +77,11 @@ for (const viewport of viewports) {
       brandF: document.querySelector('.nav-brand-f')?.textContent?.trim(),
       sysCheck: document.querySelector('.footer-system')?.textContent?.trim(),
       sysOk: document.querySelector('.footer-system')?.getAttribute('data-ok'),
+      contrib: Boolean(document.querySelector('.contrib-panel')),
+      contribCells: document.querySelectorAll('.contrib-grid .contrib-cell').length,
+      contribState: document
+        .querySelector('.contrib-panel-head .label:last-child')
+        ?.textContent?.trim(),
       boot: Boolean(document.querySelector('.boot')),
       sheets: document.querySelectorAll('.sheet').length,
       sets: document.querySelectorAll('.project-set').length,
@@ -115,8 +120,15 @@ for (const viewport of viewports) {
     `${viewport.name}: footer system state is ${metrics.sysOk}`
   )
   check(metrics.sheets === 0, `${viewport.name}: sticky sheets still present`)
+  check(metrics.contrib, `${viewport.name}: contributions panel missing`)
+  if (metrics.contribState === 'LIVE') {
+    check(
+      metrics.contribCells >= 350,
+      `${viewport.name}: contribution grid has ${metrics.contribCells} cells`
+    )
+  }
   check(metrics.sets === 2, `${viewport.name}: marquee sets ${metrics.sets}`)
-  check(metrics.cards === 8, `${viewport.name}: marquee cards ${metrics.cards}`)
+  check(metrics.cards === 14, `${viewport.name}: marquee cards ${metrics.cards}`)
   check(
     metrics.marquee === 'project-marquee',
     `${viewport.name}: marquee animation is ${metrics.marquee}`
@@ -149,7 +161,7 @@ for (const viewport of viewports) {
   }
 
   if (viewport.width > 940) {
-    check(metrics.navLinks === 4, `${viewport.name}: expected 4 desktop nav links`)
+    check(metrics.navLinks === 5, `${viewport.name}: expected 5 desktop nav links`)
   }
 
   check(
@@ -205,7 +217,7 @@ for (const viewport of viewports) {
       check(palette.open, 'command palette did not open')
       check(palette.focused, 'command palette did not focus the input')
       check(
-        palette.options === 5,
+        palette.options === 6,
         `command palette listed ${palette.options} options`
       )
 

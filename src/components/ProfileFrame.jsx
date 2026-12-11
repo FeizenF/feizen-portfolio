@@ -9,7 +9,7 @@ export default function ProfileFrame({ className = '' }) {
             src={profile.photo}
             alt={profile.alt}
             width="880"
-            height="1100"
+            height="880"
             loading="lazy"
             decoding="async"
           />

@@ -6,6 +6,8 @@ const map = {
   python: 'python.svg',
   java: 'openjdk.svg',
   dart: 'dart.svg',
+  rust: 'rust.svg',
+  laravel: 'laravel.svg',
   flutter: 'flutter.svg',
   html: 'html5.svg',
   css: 'css.svg',

@@ -7,6 +7,8 @@ export const technologies = [
   { id: 'python', name: 'Python', group: 'Programming Languages', icon: 'python' },
   { id: 'java', name: 'Java', group: 'Programming Languages', icon: 'java' },
   { id: 'dart', name: 'Dart', group: 'Programming Languages', icon: 'dart' },
+  { id: 'rust', name: 'Rust', group: 'Programming Languages', icon: 'rust' },
+  { id: 'laravel', name: 'Laravel', group: 'Frameworks / Development', icon: 'laravel' },
   { id: 'react', name: 'React', group: 'Frameworks / Development', icon: 'react' },
   { id: 'flutter', name: 'Flutter', group: 'Frameworks / Development', icon: 'flutter' },
   { id: 'html', name: 'HTML', group: 'Frameworks / Development', icon: 'html' },

@@ -13,11 +13,13 @@ export const about = {
     'Cybersecurity student and application developer. I learn by building, then taking the build apart.',
   paragraphs: [
     'I work from the interface down to the processes and networks underneath it.',
+    'Currently learning Rust, and building web applications with Laravel.',
   ],
   meta: [
     { label: 'ALIAS', value: 'FEIZEN' },
     { label: 'ROLE', value: 'CYBERSECURITY STUDENT' },
-    { label: 'FOCUS', value: 'SECURITY / SYSTEMS / BACKEND' },
+    { label: 'FOCUS', value: 'APPLICATION SECURITY' },
+    { label: 'LEARNING', value: 'RUST' },
   ],
   interest: ['SECURITY RESEARCH', 'DIGITAL FORENSICS', 'APPLICATION SECURITY'],
   file: 'ID-001',

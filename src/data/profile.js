@@ -1,17 +1,14 @@
+import portrait from '../images/pfp.jpg'
+
 /**
  * Portrait configuration for the About section.
  *
- * To use a real portrait, add the file to `src/assets` and import it:
- *
- *   import portrait from '../assets/portrait.jpg'
- *   photo: portrait
- *
- * The frame crops with `object-fit: cover`. Until a real file is supplied, a
- * typographic identity plate is shown. No portrait is generated or invented.
+ * The frame crops with `object-fit: cover`. The typographic identity plate is
+ * only a fallback if `photo` is ever cleared.
  */
 export const profile = {
   name: 'FEIZEN',
-  photo: null,
+  photo: portrait,
   alt: 'Portrait of Fernanda Brian Kholish, known as Feizen',
   monogram: 'FZ',
   caption: 'SUBJECT / 001',
