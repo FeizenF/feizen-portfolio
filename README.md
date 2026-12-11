@@ -99,7 +99,7 @@ All editable content lives in `src/data`; components do not need to change.
 | File | Controls |
 |------|----------|
 | `src/data/about.js` | Name, alias, role, About copy, metadata, interests |
-| `src/data/projects.js` | Project title, description, stack, cover, links |
+| `src/data/projects.js` | Project title, description, language icons, links |
 | `src/data/technologies.js` | Technology names and grouping |
 | `src/data/contact.js` | Email, GitHub, LinkedIn, Instagram |
 | `src/data/profile.js` | Portrait and identity plate |
@@ -122,18 +122,26 @@ export const profile = {
 
 The same file feeds the About frame on every breakpoint.
 
-### Project links
+### Project stack and links
 
-SIRAD, Feinance, and Feizen Haven point at their public repositories. The four
-placeholder entries keep `github` and `live` as `null`, and the UI hides each
-action when its URL is missing. Add a real URL to show the link:
+Each project lists its stack as `brandIcons` keys, and the card renders the
+official language marks instead of a text list:
+
+```js
+stack: ['react', 'flask', 'mysql'],
+```
+
+SIRAD, Feinance, Feizen Haven, and this portfolio point at their public
+repositories. The four placeholder entries keep `github` and `demo` as `null`,
+and the UI hides each action when its URL is missing. Add a real URL to show the
+link:
 
 ```js
 {
   id: 'wisata-magetan',
   // ...
   github: 'https://github.com/FeizenF/repository-name',
-  live: 'https://example.com',
+  demo: 'https://example.com',
 }
 ```
 
@@ -161,7 +169,7 @@ export const contact = {
 ## Assets and scripts
 
 ```
-src/assets/                 project covers (hashed by Vite)
+src/assets/                 old project covers (kept, no longer imported)
 public/                     favicon, OG cover, robots.txt, headers
 scripts/build-brand-icons.cjs  regenerates src/data/brandIcons.js from Simple Icons
 scripts/build-og.mjs        regenerates public/assets/og-cover.png
@@ -232,7 +240,7 @@ index.html                  metadata, JSON-LD, root node
 src/
   App.jsx                   boot state, background layers, nav, sections
   main.jsx                  font and stylesheet imports
-  assets/                   project covers
+  assets/                   old project covers
   components/               AmbientBackground, BinaryRain, BootScreen, CommandPalette,
                             Footer, Navigation, ProfileFrame, ProjectCard, Reveal,
                             TechIcon
